@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NairaTrail | Overview</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!--sidebar-->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-mark">N</span>
+                <span>NairaTrail</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link active">Overview</a>
+                <a href="transactions.html" class="nav-link">Transactions</a>
+                <a href="budgets.html" class="nav-link">Budgets</a>
+                <a href="analytics.html" class="nav-link">Analytics</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Your money, with direction.</p>
+            </div>
+
+        </aside>
+
+
+        <!--main content-->
+        <main class="main-content">
+
+            <!--page header-->
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p class="page-subtitle">
+                        A clear picture of where your money comes from and where it goes.
+                    </p>
+                </div>
+
+                <a href="transactions.html" class="primary-btn">
+                    + Add Transaction
+                </a>
+            </header>
+
+
+            <!--financial summary-->
+            <section class="summary-grid">
+
+                <article class="summary-card">
+                    <p>Total Balance</p>
+                    <h2 id="totalBalance">₦0.00</h2>
+                    <span>Your current net balance</span>
+                </article>
+
+                <article class="summary-card">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₦0.00</h2>
+                    <span>Money received</span>
+                </article>
+
+                <article class="summary-card">
+                    <p>Total Expenses</p>
+                    <h2 id="totalExpenses">₦0.00</h2>
+                    <span>Money spent</span>
+                </article>
+
+                <article class="summary-card">
+                    <p>Remaining Budget</p>
+                    <h2 id="remainingBudget">₦0.00</h2>
+                    <span>Available monthly budget</span>
+                </article>
+
+            </section>
+
+
+            <!-- financial insight-->
+            <section class="chart-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Financial Insights</h2>
+                        <p>Understand your income and expenses.</p>
+                    </div>
+
+                    <a href="analytics.html" class="text-link">
+                        View Analytics →
+                    </a>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <div class="chart-card">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <canvas id="expenseCategoryChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!--budget overview-->
+            <section class="chart-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Monthly Budget</h2>
+                        <p>Keep track of your monthly spending limit.</p>
+                    </div>
+
+                    <a href="budgets.html" class="text-link">
+                        Manage Budget →
+                    </a>
+                </div>
+
+                <div class="budget-card">
+
+                    <div class="budget-info">
+                        <div>
+                            <p>Monthly Budget</p>
+                            <h2 id="budgetAmount">₦0.00</h2>
+                        </div>
+
+                        <div>
+                            <p>Amount Spent</p>
+                            <h2 id="budgetSpent">₦0.00</h2>
+                        </div>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="budgetProgress"></div>
+                    </div>
+
+                    <div class="budget-info">
+                        <p class="budget-status" id="budgetStatus">
+                            No budget set yet.
+                        </p>
+
+                        <p id="budgetPercentage">0% used</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- recent transactions-->
+            <section class="transactions-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Your latest financial activities.</p>
+                    </div>
+
+                    <a href="transactions.html" class="text-link">
+                        View All →
+                    </a>
+                </div>
+
+                <div class="transaction-list">
+
+                    <div class="transaction-list-header">
+                        <span>Description</span>
+                        <span>Category</span>
+                        <span>Date</span>
+                        <span>Amount</span>
+                    </div>
+
+                    <div id="recentTransactionList">
+                        <p class="empty-state">
+                            No transactions yet. Add your first transaction to get started.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 NairaTrail. Take control of your financial journey.</p>
+            </footer>
+
+        </main>
+
+    </div>
+</body>
+</html>
